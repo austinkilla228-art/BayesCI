@@ -99,11 +99,11 @@ def parse_unified_diff(diff: str) -> list[ChangedFile]:
             old = _norm(line[len('rename from '):])
         elif line.startswith('rename to '):
             new = _norm(line[len('rename to '):])
-        elif line.startswith('--- '):
+        elif not in_hunk and line.startswith('--- '):
             value = line[4:]
             if value != '/dev/null':
                 old = _norm(value)
-        elif line.startswith('+++ '):
+        elif not in_hunk and line.startswith('+++ '):
             value = line[4:]
             if value != '/dev/null':
                 new = _norm(value)
